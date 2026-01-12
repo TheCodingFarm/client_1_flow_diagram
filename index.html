@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Flow Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .dark-mode {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        .dark-mode .card {
+            background-color: #2d3748;
+            color: #e2e8f0;
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        .connector {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .connector::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #cbd5e0, #a0aec0);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        .customer { border-left: 4px solid #3b82f6; }
+        .vendor { border-left: 4px solid #10b981; }
+        .delivery { border-left: 4px solid #f59e0b; }
+        .admin { border-left: 4px solid #8b5cf6; }
+        /* Tab styles */
+        .tab {
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .tab.active {
+            background-color: #e5e7eb;
+        }
+        .dark-mode .tab.active {
+            background-color: #4a5568;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen">
+    <header class="bg-white shadow-md p-4 flex justify-between items-center dark:bg-gray-800">
+        <h1 class="text-2xl font-bold" style="color: white;">System Flow Dashboard</h1>
+        <button id="darkModeToggle" class="bg-gray-200 px-4 py-2 rounded hover:bg-gray-300 dark:bg-black-700 dark:hover:bg-gray-600">
+            <i class="fas fa-moon"></i> Dark Mode
+        </button>
+    </header>
+
+    <main class="container mx-auto p-6">
+        <!-- Tabs for Flows -->
+        <div class="flex flex-wrap mb-6 border-b border-gray-200 dark:border-gray-700">
+            <div class="tab active px-4 py-2" data-flow="customer">Customer Website</div>
+            <div class="tab px-4 py-2" data-flow="vendor">Vendor Portal</div>
+            <div class="tab px-4 py-2" data-flow="delivery">Delivery Partner App</div>
+            <div class="tab px-4 py-2" data-flow="admin">Admin Panel</div>
+        </div>
+
+        <div id="flows">
+            <section id="customer" class="flow-section">
+                <h2 class="text-xl font-semibold mb-4 text-blue-600">Customer Website Flow</h2>
+                <p class="mb-6 text-gray-600 dark:text-gray-400">Follow the steps a customer takes to browse, order, and track products on the website.</p>
+                <div class="flex flex-wrap justify-center items-center space-x-4 space-y-4 md:space-y-0">
+                    <div class="card customer bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-search text-3xl text-blue-500 mb-2"></i>
+                        <h3 class="font-medium">Browse Products</h3>
+                        <span class="tooltiptext">Customers search and view available products.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card customer bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-cart-plus text-3xl text-blue-500 mb-2"></i>
+                        <h3 class="font-medium">Add to Cart</h3>
+                        <span class="tooltiptext">Select items and add them to the shopping cart.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card customer bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-credit-card text-3xl text-blue-500 mb-2"></i>
+                        <h3 class="font-medium">Checkout & Pay</h3>
+                        <span class="tooltiptext">Review cart and complete payment.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card customer bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-check-circle text-3xl text-blue-500 mb-2"></i>
+                        <h3 class="font-medium">Order Confirmation</h3>
+                        <span class="tooltiptext">Receive confirmation and tracking details.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="vendor" class="flow-section hidden">
+                <h2 class="text-xl font-semibold mb-4 text-green-600">Vendor Portal Flow</h2>
+                <p class="mb-6 text-gray-600 dark:text-gray-400">Steps for vendors to manage their products and orders.</p>
+                <div class="flex flex-wrap justify-center items-center space-x-4 space-y-4 md:space-y-0">
+                    <div class="card vendor bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-sign-in-alt text-3xl text-green-500 mb-2"></i>
+                        <h3 class="font-medium">Login</h3>
+                        <span class="tooltiptext">Vendors log into their portal.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card vendor bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-tachometer-alt text-3xl text-green-500 mb-2"></i>
+                        <h3 class="font-medium">Dashboard</h3>
+                        <span class="tooltiptext">View overview of sales and orders.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card vendor bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-box text-3xl text-green-500 mb-2"></i>
+                        <h3 class="font-medium">Manage Products</h3>
+                        <span class="tooltiptext">Add, edit, or remove products.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card vendor bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-clipboard-list text-3xl text-green-500 mb-2"></i>
+                        <h3 class="font-medium">Process Orders</h3>
+                        <span class="tooltiptext">Fulfill and ship customer orders.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="delivery" class="flow-section hidden">
+                <h2 class="text-xl font-semibold mb-4 text-yellow-600">Delivery Partner App Flow</h2>
+                <p class="mb-6 text-gray-600 dark:text-gray-400">How delivery partners handle pickups and deliveries.</p>
+                <div class="flex flex-wrap justify-center items-center space-x-4 space-y-4 md:space-y-0">
+                    <div class="card delivery bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-sign-in-alt text-3xl text-yellow-500 mb-2"></i>
+                        <h3 class="font-medium">Login</h3>
+                        <span class="tooltiptext">Partners log into the app.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card delivery bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-hand-paper text-3xl text-yellow-500 mb-2"></i>
+                        <h3 class="font-medium">Accept Orders</h3>
+                        <span class="tooltiptext">Accept available delivery requests.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card delivery bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-map-marked-alt text-3xl text-yellow-500 mb-2"></i>
+                        <h3 class="font-medium">Navigate to Pickup</h3>
+                        <span class="tooltiptext">Use GPS to reach pickup location.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card delivery bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-truck text-3xl text-yellow-500 mb-2"></i>
+                        <h3 class="font-medium">Deliver & Confirm</h3>
+                        <span class="tooltiptext">Deliver to customer and confirm receipt.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="admin" class="flow-section hidden">
+                <h2 class="text-xl font-semibold mb-4 text-purple-600">Admin Panel Flow</h2>
+                <p class="mb-6 text-gray-600 dark:text-gray-400">Administrative tasks for system oversight.</p>
+                <div class="flex flex-wrap justify-center items-center space-x-4 space-y-4 md:space-y-0">
+                    <div class="card admin bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-sign-in-alt text-3xl text-purple-500 mb-2"></i>
+                        <h3 class="font-medium">Login</h3>
+                        <span class="tooltiptext">Admins access the secure panel.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card admin bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-chart-line text-3xl text-purple-500 mb-2"></i>
+                        <h3 class="font-medium">Overview Dashboard</h3>
+                        <span class="tooltiptext">Monitor system metrics and performance.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card admin bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-users text-3xl text-purple-500 mb-2"></i>
+                        <h3 class="font-medium">Manage Users</h3>
+                        <span class="tooltiptext">Add, edit, or remove users and roles.</span>
+                    </div>
+                    <div class="connector w-16"><i class="fas fa-arrow-right text-gray-400"></i></div>
+                    <div class="card admin bg-white p-4 rounded-lg shadow-md w-48 text-center tooltip">
+                        <i class="fas fa-file-alt text-3xl text-purple-500 mb-2"></i>
+                        <h3 class="font-medium">Generate Reports</h3>
+                        <span class="tooltiptext">Create and export system reports.</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const sections = document.querySelectorAll('.flow-section');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                tabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                // Hide all sections
+                sections.forEach(s => s.classList.add('hidden'));
+                // Show selected section
+                const flowId = tab.getAttribute('data-flow');
+                document.getElementById(flowId).classList.remove('hidden');
+            });
+        });
+
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        darkModeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkModeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+            } else {
+                icon.className = 'fas fa-moon';
+                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+            }
+        });
+    </script>
+</body>
+</html>
